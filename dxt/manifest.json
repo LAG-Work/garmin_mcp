@@ -364,6 +364,10 @@
       "description": "Get hill score data between dates"
     },
     {
+      "name": "get_historical_weather",
+      "description": "Consulta clima horario del archivo hist\u00f3rico de Open-Meteo."
+    },
+    {
       "name": "get_hrv_data",
       "description": "Get Heart Rate Variability (HRV) data"
     },

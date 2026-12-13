@@ -115,8 +115,7 @@ If you need any of these endpoints, please [open an issue](https://github.com/Ta
 
 ## Tool Filtering
 
-This server registers 155 tools by default, which is a lot of context for an
-LLM to carry in every session. You can expose only the tools you need with
+The server registers all tools by default. You can expose only the tools you need with
 three optional environment variables:
 
 | Env var | Effect |
@@ -124,6 +123,8 @@ three optional environment variables:
 | `GARMIN_TOOL_PROFILE` | A built-in subset by area: `minimal`, `health`, `activities`, `workouts`, `training`, `nutrition`, or `all` (the default). Combine several with commas, e.g. `health,training`. |
 | `GARMIN_ENABLED_TOOLS` | Comma-separated **allowlist** — if set, *only* these tools are registered. With a profile, these are **added** to it instead. |
 | `GARMIN_DISABLED_TOOLS` | Comma-separated **denylist** — listed tools are skipped. Ignored if an allowlist is set, unless a profile is also set; then it removes tools from the profile. |
+
+`get_historical_weather` retrieves hourly data from the original Open-Meteo historical archive using the supplied coordinates, dates, variables, time zone and wind unit. It does not use Garmin Connect or Garmin credentials. If this service already sets `GARMIN_ENABLED_TOOLS`, append `get_historical_weather` to the existing list to enable it for Garmin Cloud POC.
 
 Tool names are case-insensitive. With none of them set, all tools register
 (unchanged default behaviour). Names that match no tool are ignored with a
